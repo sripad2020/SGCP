@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sgcp"
+version = "0.1.0"
+description = "State Graph Cryptographic Protocol (SGCP) — IETF draft implementation"
+readme = "README.md"
+
+authors = [
+    {name = "Sripad Karthik", email = "sripadkarthik@gmail.com"},
+]
+keywords = [
+    "sgcp", "cryptography", "protocol", "state-graph",
+    "ecdh", "aead", "key-derivation", "replay-protection",
+    "epoch", "x509", "media-transfer",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Internet",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=41.0",
+    "pycryptodome>=3.20",
+    "typing-extensions>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1",
+]
+
+[project.urls]
+Homepage       = "https://datatracker.ietf.org/wg/sgcp/"
+Repository     = "https://github.com/sgcp-wg/sgcp-protocol"
+"Bug Tracker"  = "https://github.com/sgcp-wg/sgcp-protocol/issues"
+Documentation  = "https://pypi.org/project/sgcp/"
+"PyPI"         = "https://pypi.org/project/sgcp/"
+"IETF Draft"   = "https://datatracker.ietf.org/doc/draft-sgcp-state-graph-cryptographic-protocol/"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sgcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
